@@ -13,6 +13,8 @@ class MainGame:
 
         self.window_page_manager = self.main.window_page_manager
 
+        self.level_maker = self.engine.tetris_maker()
+
         self.tetromino_colors = [
             "#FF0000",  # Neon Red
             "#FF7F00",  # Orange
@@ -48,7 +50,7 @@ class MainGame:
 
     def render(self, surface) -> None:
         """ Display's the main game """
-        if self.window.paused:
+        if self.engine.paused:
             self.display_pause_menu(surface)
 
         
@@ -61,9 +63,9 @@ class MainGame:
             if event.type == pygame.KEYDOWN:
 
                 if event.key == pygame.K_ESCAPE:
-                    self.window.paused = not self.window.paused
+                    self.engine.paused = not self.engine.paused
 
-                if self.window.paused:
+                if self.engine.paused:
                     if event.key == pygame.K_LEFT:
                         self.pause_selected = (self.pause_selected - 1) % len(self.pause_options)
 
@@ -140,9 +142,9 @@ class MainGame:
         """ Entery key bindings """
         option = self.pause_options[self.pause_selected]
         if option == "CONTINUE":
-            self.window.paused = False
+            self.engine.paused = False
         elif option == "QUIT":
-            self.window.paused = False
+            self.engine.paused = False
             self.window_page_manager.set_page(self.main.main_menu, self.main)
 
 
@@ -150,10 +152,10 @@ class MainGame:
         """ Creates the single player match """
         print("Creating .. ")
 
-        self.piece_viewer = self.engine.create_piece_viewer(width = 170, height = 300, position_x = 670, position_y = 370, num_piece_display = 2, border_color = "gold")
-        self.grid = self.engine.create_grid(piece_view = self.piece_viewer["piece_view_logic"], columns=10, rows=20, position_y = 70, position_x = 300, display_grid = False, border_color = "blue")
-        self.scoreboard = self.engine.create_scoreboard(self.grid["grid_line_cleaner"], width = 170, height = 150, position_x = 670, position_y = 70, border_color = "gold")
-        self.controller = self.engine.add_controller(self.grid)
+        self.piece_viewer = self.level_maker.create_piece_queue(width = 170, height = 300, position_x = 670, position_y = 370, num_piece_display = 2, border_color = "gold")
+        self.grid = self.level_maker.create_grid(piece_view = self.piece_viewer, columns=10, rows=20, position_y = 70, position_x = 300, display_grid = False, border_color = "blue")
+        self.scoreboard = self.level_maker.create_scoreboard(self.grid, width = 170, height = 150, position_x = 670, position_y = 70, border_color = "gold")
+        self.controller = self.level_maker.add_controller(self.grid)
 
         self.window.background_color =  "black"
         self.grid["grid_spawner"].change_tetromino_appearance(self.tetromino_colors, (0,0,0), "blue")

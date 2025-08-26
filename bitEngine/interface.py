@@ -9,5 +9,7 @@ class BitInterfaceMaker:
 
         window = BitInterfaceWindow(height, width, title, icon, background_color, scanline_alpha, bend_amount, flicker_intensity, crt_effect)
 
-        self.__engine.window = window
+        if not self.__engine.window:
+            self.__engine.window = window
+            
         return window

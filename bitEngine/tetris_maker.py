@@ -11,8 +11,6 @@ class BitTetrisMaker:
         # * Main Window of the game application
         self.__engine = engine
 
-        self.window = self.__engine.window
-
         self.tick_speed = 700
 
         self.num_controllers = 0
@@ -21,7 +19,7 @@ class BitTetrisMaker:
     def create_piece_queue(self, width: int = 150, height: int = 300,  max_piece_queue: int = 3, cell_size: int = 30, position_x: int = 0, position_y: int = 0, border_color: str | set = "blue", border_thickness: int = 1, num_piece_display: int = 1, background_color: str | set = None) -> Dict[str, object]:
         """ Creates a tetris piece queue viewer , it will enables you to see the next peices to be spawn along with the grid """
         if background_color is None:
-            background_color = self.window.background_color
+            background_color = self.__engine.window.background_color
             
         piece_view_logic: BitLogicNextPiece = BitLogicNextPiece(max_piece_queue)
         piece_view_interface: BitInterfaceNextPieceView = BitInterfaceNextPieceView(piece_view_logic, width, height, cell_size, position_x, position_y, border_color, border_thickness, num_piece_display, background_color)
@@ -37,8 +35,7 @@ class BitTetrisMaker:
 
     def create_grid(self, piece_view, rows: int = 20, columns: int = 30, cell_size: int = 30, display_grid: bool = True, border_color: str | Tuple[int] = (100, 100, 100), border_thickness: int = 1, position_x: int = 0, position_y: int = 0) -> Dict[str, object]:
         """ Creates a tetris board or grid """
-
-        grid_logic: BitLogicGrid = self.__engine.add_object(BitLogicGrid(self.window, rows, columns))
+        grid_logic: BitLogicGrid = self.__engine.add_object(BitLogicGrid(self.__engine.window, rows, columns))
         grid_spawner: BitLogicTetrominoGridSpawner = self.__engine.add_object(BitLogicTetrominoGridSpawner(self.__engine, grid_logic, piece_view["piece_view_logic"], self.tick_speed)) 
 
         line_cleaner: BitLogicLineCleaner = self.__engine.add_object(BitLogicLineCleaner(self.__engine, grid_logic, grid_logic.rows))

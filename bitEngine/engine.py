@@ -245,7 +245,8 @@ class Bit:
     
     def play(self) -> None:
         """ Renders bit engine windows """
-        self.window = self.__ui_maker.create_window()
+        if self.window is None:
+            self.window = self.__ui_maker.create_window()
         self.window.render()
         self._gameloop()
 
